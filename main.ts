@@ -1,47 +1,43 @@
-// Twin Atlas hand-in: copy game/ and screenshots/ into the output
-// directory and write dossier.json with the kit's buildDossier library.
-import {
-  chmodSync,
-  cpSync,
-  mkdirSync,
-  readdirSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from 'node:fs';
-import { dirname, join } from 'node:path';
+// Twin Atlas entrypoint: stage the game and screenshots into the output
+// directory, then emit the make.fun dossier for the staged tree.
+import { chmodSync, cpSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-const repoRoot = dirname(fileURLToPath(import.meta.url));
+const repoRoot = fileURLToPath(new URL('.', import.meta.url));
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
-// The grader's /output is a mount point: never remove it, only clear
-// what is inside it.
+// The output directory may be a grader mount point: create it if missing,
+// but only ever clear what is inside it, never the directory itself.
 mkdirSync(outputDir, { recursive: true });
-for (const name of readdirSync(outputDir)) {
-  rmSync(join(outputDir, name), { recursive: true, force: true });
+for (const entry of readdirSync(outputDir)) {
+  rmSync(join(outputDir, entry), { recursive: true, force: true });
 }
 
-function normalizeModes(path: string): void {
-  if (statSync(path).isDirectory()) {
-    chmodSync(path, 0o755);
-    for (const name of readdirSync(path)) normalizeModes(join(path, name));
-  } else {
-    chmodSync(path, 0o644);
+// The repo may be mounted read-only, and cpSync carries those modes over,
+// so normalize permissions after copying each staged tree.
+function normalizeModes(dir: string): void {
+  chmodSync(dir, 0o755);
+  for (const entry of readdirSync(dir)) {
+    const target = join(dir, entry);
+    if (statSync(target).isDirectory()) {
+      normalizeModes(target);
+    } else {
+      chmodSync(target, 0o644);
+    }
   }
 }
 
-for (const part of ['game', 'screenshots']) {
-  cpSync(join(repoRoot, part), join(outputDir, part), { recursive: true });
-  // Copies from the read-only repo keep their read-only mode; the grader
-  // reads /output as another user, so normalize modes.
-  normalizeModes(join(outputDir, part));
+for (const name of ['game', 'screenshots']) {
+  const staged = join(outputDir, name);
+  cpSync(join(repoRoot, name), staged, { recursive: true });
+  normalizeModes(staged);
 }
 
 const dossier = buildDossier(outputDir, {
-  text_max_bytes: 163_840,
-  screenshots: { max: 4, max_bytes: 262_144 },
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
 });
 writeFileSync(join(outputDir, 'dossier.json'), dossier);
-console.log(`dossier.json written: ${dossier.length} bytes -> ${outputDir}`);
+console.log(`dossier.json written: ${Buffer.byteLength(dossier)} bytes`);
