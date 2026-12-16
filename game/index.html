@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Atlas — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      <div>
+        <h1>Twin Atlas</h1>
+        <p>Spot the difference · 14 hand-coded scenes · 120 differences</p>
+      </div>
+    </div>
+    <div id="campaign-chip" title="Campaign progress">
+      <span id="chip-stars">★ 0 / 42</span>
+      <span id="chip-score">Best total 0</span>
+    </div>
+    <nav id="top-actions">
+      <button id="btn-levels" type="button">Levels <kbd>L</kbd></button>
+      <button id="btn-sound" type="button">Sound on <kbd>M</kbd></button>
+      <button id="btn-help" type="button">How to play</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <!-- Play screen -->
+    <section id="screen-play" class="screen">
+      <div id="hud">
+        <div class="hud-left">
+          <div id="hud-level">Level 1 · Harbor Sunrise</div>
+          <div id="hud-sub">Find every difference between the twin pictures.</div>
+        </div>
+        <div class="hud-stats">
+          <div class="stat big" id="stat-remaining-box">
+            <span class="stat-label">Remaining</span>
+            <span class="stat-value" id="stat-remaining">5</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Found</span>
+            <span class="stat-value" id="stat-found">0 / 5</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Score</span>
+            <span class="stat-value" id="stat-score">0</span>
+          </div>
+          <div class="stat" id="stat-combo-box">
+            <span class="stat-label">Combo</span>
+            <span class="stat-value" id="stat-combo">×1</span>
+            <span id="combo-bar"><i id="combo-fill"></i></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Time</span>
+            <span class="stat-value" id="stat-time">0:00</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Mistakes</span>
+            <span class="stat-value" id="stat-mistakes">0</span>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-hint" type="button">Hint <span id="hint-count">3</span> <kbd>H</kbd></button>
+          <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
+          <button id="btn-restart" type="button">Restart <kbd>R</kbd></button>
+        </div>
+      </div>
+      <div id="found-dots" aria-label="Differences found"></div>
+      <div id="panels">
+        <figure class="panel-wrap">
+          <figcaption>Original</figcaption>
+          <canvas id="canvas-left" width="560" height="420"></canvas>
+        </figure>
+        <div id="panel-divider" aria-hidden="true"><span>≠</span></div>
+        <figure class="panel-wrap">
+          <figcaption>Twin — click a difference on either picture</figcaption>
+          <canvas id="canvas-right" width="560" height="420"></canvas>
+        </figure>
+      </div>
+      <div id="toast" role="status"></div>
+    </section>
+
+    <!-- Level select -->
+    <section id="screen-levels" class="screen hidden">
+      <div class="sheet-head">
+        <div>
+          <h2>Campaign atlas</h2>
+          <p id="levels-sub">Clear a scene to unlock the next page of the atlas.</p>
+        </div>
+        <button id="btn-back-play" type="button">Back to game</button>
+      </div>
+      <div id="level-grid"></div>
+    </section>
+
+    <!-- Help -->
+    <section id="screen-help" class="screen hidden">
+      <div class="sheet-head">
+        <div><h2>How to play</h2><p>Two pictures, almost twins. Something is off.</p></div>
+        <button id="btn-help-close" type="button">Close</button>
+      </div>
+      <div class="help-cols">
+        <div>
+          <h3>The loop</h3>
+          <ul>
+            <li>Compare the Original and its Twin side by side.</li>
+            <li>Click (or tap) a difference on <b>either</b> picture to ring it on both.</li>
+            <li>Find them all to clear the scene — there is no fail state, only stars to chase.</li>
+          </ul>
+          <h3>Scoring</h3>
+          <ul>
+            <li>Each find: 200 points × combo multiplier (up to ×5).</li>
+            <li>Finds within about 9 seconds of each other (a little longer on later scenes) raise the combo.</li>
+            <li>Wrong click: −75 points, combo resets, screen shakes.</li>
+            <li>Hint: −150 points, rings one remaining difference until you find it. 3 per level.</li>
+            <li>Finish bonus: up to 900 — 600 for speed plus 300 for a clean run (mistakes and hints trim the clean part).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Stars</h3>
+          <ul>
+            <li>★ Finish the scene.</li>
+            <li>★★ Finish with at most 3 mistakes and 1 hint.</li>
+            <li>★★★ Finish clean: at most 1 mistake, no hints, inside par time.</li>
+          </ul>
+          <h3>Keyboard</h3>
+          <ul>
+            <li><kbd>←↑↓→</kbd> move the reticle · <kbd>Enter</kbd> guess there</li>
+            <li><kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>L</kbd> levels · <kbd>M</kbd> mute</li>
+          </ul>
+          <p class="help-note">Progress, stars and best scores save on this device. No account, no network — every scene is drawn by code, twice.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause overlay -->
+    <div id="overlay-pause" class="overlay hidden">
+      <div class="card">
+        <h2>Paused</h2>
+        <p>The twins are holding still for you.</p>
+        <div class="card-actions">
+          <button id="btn-resume" type="button" class="primary">Resume</button>
+          <button id="btn-pause-restart" type="button">Restart level</button>
+          <button id="btn-pause-levels" type="button">Level select</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level complete overlay -->
+    <div id="overlay-complete" class="overlay hidden">
+      <div class="card wide">
+        <div class="card-kicker" id="complete-kicker">Scene cleared</div>
+        <h2 id="complete-title">Harbor Sunrise</h2>
+        <div id="complete-stars">★★★</div>
+        <table id="complete-table"></table>
+        <div class="card-actions">
+          <button id="btn-next" type="button" class="primary">Next scene →</button>
+          <button id="btn-replay" type="button">Replay</button>
+          <button id="btn-complete-levels" type="button">Level select</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campaign complete overlay -->
+    <div id="overlay-campaign" class="overlay hidden">
+      <div class="card wide">
+        <div class="card-kicker">Atlas complete</div>
+        <h2>Every twin, untwinned.</h2>
+        <div id="campaign-stars">★★★</div>
+        <p id="campaign-summary"></p>
+        <table id="campaign-table"></table>
+        <div class="card-actions">
+          <button id="btn-campaign-levels" type="button" class="primary">Chase the missing stars</button>
+          <button id="btn-campaign-replay" type="button">Replay final scene</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footbar">
+    <span>Click either picture · <kbd>H</kbd> hint · <kbd>P</kbd> pause · arrows + <kbd>Enter</kbd> for keyboard play</span>
+    <span id="foot-progress"></span>
+  </footer>
+</div>
+<script src="src/audio.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
