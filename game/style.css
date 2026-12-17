@@ -21,8 +21,6 @@ body {
   min-height: 100vh;
 }
 #app { max-width: 1240px; margin: 0 auto; padding: 6px 14px 4px; }
-
-/* ---------- top bar ---------- */
 #topbar {
   display: flex; align-items: center; gap: 18px;
   padding: 2px 2px 7px;
@@ -61,12 +59,8 @@ kbd {
   border: 1px solid currentColor; border-bottom-width: 2px;
   border-radius: 4px; padding: 0 4px; opacity: .65;
 }
-
-/* ---------- stage / screens ---------- */
 #stage { position: relative; }
 .screen.hidden, .overlay.hidden { display: none !important; }
-
-/* ---------- HUD ---------- */
 #hud {
   display: flex; align-items: stretch; gap: 14px;
   background: var(--paper-2); border: 2px solid var(--ink); border-radius: 16px;
@@ -96,8 +90,6 @@ kbd {
   background: var(--gold); color: var(--ink); border-radius: 999px;
   padding: 0 7px; font-weight: 800;
 }
-
-/* ---------- found dots ---------- */
 #found-dots { display: flex; gap: 7px; justify-content: center; padding: 6px 0 0; min-height: 22px; }
 #found-dots .dot {
   width: 15px; height: 15px; border-radius: 50%;
@@ -105,8 +97,6 @@ kbd {
   transition: background .2s, transform .2s;
 }
 #found-dots .dot.on { background: var(--accent-2); transform: scale(1.15); }
-
-/* ---------- panels ---------- */
 #panels { display: flex; align-items: flex-start; justify-content: center; gap: 6px; }
 .panel-wrap { margin: 0; text-align: center; }
 .panel-wrap figcaption {
@@ -140,8 +130,6 @@ kbd {
   color: var(--accent-2); padding-top: 4px;
 }
 #toast.bad { color: var(--accent); }
-
-/* ---------- level select ---------- */
 .sheet-head {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   background: var(--paper-2); border: 2px solid var(--ink); border-radius: 16px;
@@ -165,14 +153,10 @@ kbd {
 .level-card.locked { opacity: .55; cursor: default; }
 .level-card.locked canvas { filter: grayscale(.85) brightness(.82); }
 .level-card.current { outline: 3px solid var(--accent); outline-offset: 1px; }
-
-/* ---------- help ---------- */
 .help-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 4px 8px; font-size: 14.5px; line-height: 1.5; }
 .help-cols h3 { margin: 14px 0 6px; font-size: 16px; }
 .help-cols ul { margin: 0; padding-left: 19px; }
 .help-note { color: var(--ink-soft); }
-
-/* ---------- overlays ---------- */
 .overlay {
   position: absolute; inset: 0; z-index: 5;
   background: rgba(29, 36, 64, .45); backdrop-filter: blur(2px);
@@ -192,13 +176,10 @@ kbd {
 .card td { padding: 5px 4px; border-bottom: 1px dashed var(--line); text-align: left; }
 .card td:last-child { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
 .card-actions { display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; }
-
-/* ---------- footer ---------- */
 #footbar {
   display: flex; justify-content: space-between; gap: 16px;
   font-size: 12.5px; color: var(--ink-soft); padding: 6px 2px 2px;
 }
-
 @media (max-width: 760px) {
   #panels { flex-direction: column; align-items: center; }
   .panel-wrap canvas { width: min(552px, 92vw); }
@@ -209,3 +190,63 @@ kbd {
   .hud-left { display: none; }
   .brand p { display: none; }
 }
+#mode-chip {
+  text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 1.6px;
+  background: var(--ink); color: var(--gold); border-radius: 999px; padding: 3px 8px;
+}
+#btn-loupe { background: #e3f2ee; }
+#btn-loupe.off { opacity: .55; }
+.stat.danger .stat-value { color: var(--accent); animation: pulse .5s infinite alternate; }
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.14); } }
+#edition-tabs { display: flex; gap: 9px; margin: 0 0 11px; }
+.edition-tab {
+  flex: 1; font-size: 16px; padding: 9px 10px; border-radius: 13px;
+  background: linear-gradient(180deg, #fff6da, #ffe9c4);
+}
+.edition-tab span { font-size: 12.5px; color: var(--ink-soft); font-weight: 700; }
+.edition-tab:nth-child(2) { background: linear-gradient(180deg, #ffd9b8, #f4a9c0); }
+.edition-tab:nth-child(3) { background: linear-gradient(180deg, #2a3565, #141c3f); color: #ffe9c4; }
+.edition-tab:nth-child(3) span { color: #b9c0dd; }
+.edition-tab.active { outline: 3px solid var(--accent); outline-offset: 1px; }
+#level-grid { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.level-card .lc-body { padding: 5px 9px 7px; }
+.level-card .lc-name { font-size: 13.5px; }
+.level-card .lc-stars { font-size: 13px; letter-spacing: 1px; }
+.level-card .lc-meta { font-size: 11px; }
+.mode-card {
+  background: linear-gradient(160deg, #1d2440, #33407a); color: #fffaf0;
+  border: 2px solid var(--ink); border-radius: 14px; padding: 10px;
+  display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+}
+.mode-card-head { font-weight: 800; font-size: 14.5px; color: var(--gold); }
+.mode-btn {
+  text-align: left; font-size: 15px; padding: 8px 11px; line-height: 1.25;
+  background: #fffaf0;
+}
+.mode-btn span { display: block; font-size: 11.5px; color: var(--ink-soft); font-weight: 600; }
+.mode-btn.blitz { background: #ffe9c4; }
+.overlay { background: rgba(29, 36, 64, .34); backdrop-filter: blur(1px); }
+.card { padding: 20px 30px; }
+.card table { margin: 8px 0 10px; }
+.card td { padding: 3.5px 4px; }
+#complete-spotted { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 4px 0 8px; }
+#complete-spotted .spotted-label {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase;
+  color: var(--ink-soft); align-self: center;
+}
+#complete-spotted .chip {
+  font-size: 11.5px; font-weight: 700; background: #e3f2ee; color: #0f5f54;
+  border: 1.5px solid var(--accent-2); border-radius: 999px; padding: 2px 9px;
+}
+#complete-note { font-size: 13px; margin: 2px 0 12px; }
+@media (max-width: 900px) { #level-grid { grid-template-columns: repeat(3, 1fr); } }
+#level-grid { max-width: 940px; margin: 0 auto; }
+.level-card canvas { aspect-ratio: 16 / 9; object-fit: cover; }
+.sheet-head { padding: 8px 16px; margin-bottom: 9px; }
+.sheet-head h2 { font-size: 20px; }
+.edition-tab { padding: 6px 10px; font-size: 15px; }
+#edition-tabs { margin-bottom: 9px; max-width: 940px; margin-left: auto; margin-right: auto; }
+.level-card .lc-body { padding: 4px 9px 5px; }
+.level-card .lc-meta { margin-top: 0; }
+#level-grid { gap: 8px; }
+#topbar{padding-bottom:4px}.brand h1{font-size:24px}

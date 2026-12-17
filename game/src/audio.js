@@ -37,8 +37,6 @@ window.TwinAudio = (function () {
     osc.stop(t0 + dur + 0.05);
   }
 
-  // Pentatonic ladder: each combo step climbs one rung, so a hot streak
-  // literally sounds higher than a cold find.
   const LADDER = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
 
   return {
@@ -48,7 +46,7 @@ window.TwinAudio = (function () {
     click() { if (ensure()) tone(660, 0, 0.07, 'triangle', 0.12); },
     found(combo) {
       if (!ensure()) return;
-      const rung = LADDER[Math.min(combo, LADDER.length - 1)];
+      const rung = LADDER[Math.min(combo - 1, LADDER.length - 1)];
       tone(rung, 0, 0.16, 'sine', 0.26);
       tone(rung * 1.5, 0.07, 0.22, 'sine', 0.2);
       if (combo >= 3) tone(rung * 2, 0.14, 0.26, 'triangle', 0.14);

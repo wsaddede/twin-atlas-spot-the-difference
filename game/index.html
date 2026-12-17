@@ -13,14 +13,16 @@
       <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
       <div>
         <h1>Twin Atlas</h1>
-        <p>Spot the difference · 14 hand-coded scenes · 120 differences</p>
+        <p>14 hand-coded worlds · 42 editions · 360 targets</p>
       </div>
     </div>
     <div id="campaign-chip" title="Campaign progress">
-      <span id="chip-stars">★ 0 / 42</span>
+      <span id="chip-stars">★ 0 / 126</span>
       <span id="chip-score">Best total 0</span>
     </div>
     <nav id="top-actions">
+      <button id="btn-daily" type="button">📅 Daily</button>
+      <button id="btn-blitz" type="button">⚡ Blitz</button>
       <button id="btn-levels" type="button">Levels <kbd>L</kbd></button>
       <button id="btn-sound" type="button">Sound on <kbd>M</kbd></button>
       <button id="btn-help" type="button">How to play</button>
@@ -38,11 +40,11 @@
         <div class="hud-stats">
           <div class="stat big" id="stat-remaining-box">
             <span class="stat-label">Remaining</span>
-            <span class="stat-value" id="stat-remaining">5</span>
+            <span class="stat-value" id="stat-remaining">6</span>
           </div>
           <div class="stat">
             <span class="stat-label">Found</span>
-            <span class="stat-value" id="stat-found">0 / 5</span>
+            <span class="stat-value" id="stat-found">0 / 6</span>
           </div>
           <div class="stat">
             <span class="stat-label">Score</span>
@@ -63,6 +65,8 @@
           </div>
         </div>
         <div class="hud-actions">
+          <span id="mode-chip">☀ DAYLIGHT</span>
+          <button id="btn-loupe" type="button">🔍 Loupe on <kbd>Z</kbd></button>
           <button id="btn-hint" type="button">Hint <span id="hint-count">3</span> <kbd>H</kbd></button>
           <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
           <button id="btn-restart" type="button">Restart <kbd>R</kbd></button>
@@ -87,11 +91,12 @@
     <section id="screen-levels" class="screen hidden">
       <div class="sheet-head">
         <div>
-          <h2>Campaign atlas</h2>
+          <h2>Campaign atlas · 42 editions</h2>
           <p id="levels-sub">Clear a scene to unlock the next page of the atlas.</p>
         </div>
         <button id="btn-back-play" type="button">Back to game</button>
       </div>
+      <div id="edition-tabs" role="tablist"></div>
       <div id="level-grid"></div>
     </section>
 
@@ -108,6 +113,15 @@
             <li>Compare the Original and its Twin side by side.</li>
             <li>Click (or tap) a difference on <b>either</b> picture to ring it on both.</li>
             <li>Find them all to clear the scene — there is no fail state, only stars to chase.</li>
+            <li>Hover either picture: the <b>twin loupe</b> magnifies both twins at once (toggle <kbd>Z</kbd>).</li>
+          </ul>
+          <h3>42 editions, three hunts</h3>
+          <ul>
+            <li><b>☀ Daylight</b> — classic: clean Original, flipped Twin.</li>
+            <li><b>◐ Twilight</b> — dusk wash, and half the changes hide in each picture.</li>
+            <li><b>☾ Midnight</b> — both pictures mirrored under stars, split flips, tighter par.</li>
+            <li><b>📅 Daily Puzzle</b> — one seeded world a day; keep the streak alive.</li>
+            <li><b>⚡ 90s Blitz</b> — finds buy +4s, misses burn −5s, clear a scene to hop worlds.</li>
           </ul>
           <h3>Scoring</h3>
           <ul>
@@ -128,7 +142,7 @@
           <h3>Keyboard</h3>
           <ul>
             <li><kbd>←↑↓→</kbd> move the reticle · <kbd>Enter</kbd> guess there</li>
-            <li><kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>L</kbd> levels · <kbd>M</kbd> mute</li>
+            <li><kbd>H</kbd> hint · <kbd>Z</kbd> loupe · <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>L</kbd> levels · <kbd>M</kbd> mute</li>
           </ul>
           <p class="help-note">Progress, stars and best scores save on this device. No account, no network — every scene is drawn by code, twice.</p>
         </div>
@@ -155,6 +169,8 @@
         <h2 id="complete-title">Harbor Sunrise</h2>
         <div id="complete-stars">★★★</div>
         <table id="complete-table"></table>
+        <div id="complete-spotted"></div>
+        <p id="complete-note"></p>
         <div class="card-actions">
           <button id="btn-next" type="button" class="primary">Next scene →</button>
           <button id="btn-replay" type="button">Replay</button>
@@ -180,12 +196,15 @@
   </main>
 
   <footer id="footbar">
-    <span>Click either picture · <kbd>H</kbd> hint · <kbd>P</kbd> pause · arrows + <kbd>Enter</kbd> for keyboard play</span>
+    <span>Click either picture · hover for the twin loupe · <kbd>H</kbd> hint · <kbd>Z</kbd> loupe · <kbd>P</kbd> pause</span>
     <span id="foot-progress"></span>
   </footer>
 </div>
 <script src="src/audio.js"></script>
 <script src="src/scenes.js"></script>
+<script src="src/variants.js"></script>
+<script src="src/loupe.js"></script>
+<script src="src/modes.js"></script>
 <script src="src/main.js"></script>
 </body>
 </html>
